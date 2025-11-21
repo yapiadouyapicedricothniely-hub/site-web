@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CedricTradeX - Conseils pour Traders Réussis</title>
+    <style>
+        :root {
+            --primary-gradient: white;
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --text-light: black;
+            --text-dark: #ecf0f1;
+            --bg-overlay: rgba(0, 0, 0, 0.5);
+            --bg-overlay-dark: rgba(0, 0, 0, 0.3);
+            --bg-section: rgba(0, 0, 0, 0.05);
+            --bg-section-dark: rgba(0, 0, 0, 0.3);
+            --bg-nav: rgba(0, 0, 0, 0.1);
+            --bg-button: #4CAF50;
+            --bg-button-hover: #45a049;
+            --bg-input: rgba(255, 255, 255, 0.9);
+            --text-input: #333;
+            --border-radius: 5px;
+            --transition: 0.3s;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            --box-shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Styles de base */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        body.dark {
+            background: var(--dark-gradient);
+            color: var(--text-dark);
+        }
+
+        header {
+            text-align: left;
+            padding: 100px 20px;
+            background: url('Cedric tradeX (1).png') no-repeat center center;
+            background-size: cover;
+            background-blend-mode: normal;
+            color: white;
+            position: relative;
+        }
+
+        header h1 {
+            margin-left: 20px;
+            color: black;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        header p {
+            margin-left: 20px;
+            color: black;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--bg-section);
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+        }
+
+        body.dark section {
+            background: var(--bg-section-dark);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-nav);
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px;
+            transition: background var(--transition);
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                padding: 5px;
+            }
+
+            .conseil {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .conseil img {
+                width: 100px;
+                height: 80px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+            }
+
+            .conseil img {
+                width: 80px;
+                height: 60px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+
+        #darkModeToggle {
+            background: var(--bg-button);
+            color: var(--text-light);
+            border: none;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        #darkModeToggle:hover {
+            background: var(--bg-button-hover);
+        }
+
+        /* Conseils */
+        .conseil {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .conseil img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .conseil.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .conseil.hidden {
+            display: none;
+        }
+
+        .conseil:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        #voirPlus {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #voirPlus:hover {
+            background: #45a049;
+        }
+
+        /* Blog */
+        .blog-article {
+            margin-bottom: 20px;
+        }
+
+        .blog-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .blog-content.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .read-more {
+            background: var(--bg-button);
+            color: var(--text-light);
+            border: none;
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .read-more:hover {
+            background: var(--bg-button-hover);
+        }
+
+        /* Calculateur */
+        #calculator input {
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--bg-input);
+            color: var(--text-input);
+        }
+
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Témoignages */
+        .testimonial {
+            display: none;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        body.dark .testimonial {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .testimonial.active {
+            display: block;
+        }
+
+        .testimonial-nav {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .testimonial-nav button {
+            margin: 0 5px;
+        }
+
+        /* Liens Sociaux */
+        .social-links {
+            text-align: center;
+        }
+
+        .social-links a {
+            margin: 0 10px;
+            font-size: 1.5em;
+            color: lightblue;
+        }
+
+        /* Quiz */
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--bg-input);
+            color: var(--text-input);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .option:hover {
+            background: #ddd;
+        }
+
+        .option.correct {
+            background: var(--bg-button);
+            color: var(--text-light);
+        }
+
+        .option.incorrect {
+            background: #f44336;
+            color: var(--text-light);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .timer {
+            font-weight: bold;
+            color: #f44336;
+            margin-bottom: 10px;
+        }
+
+        .level {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Ressources */
+        ul {
+            list-style: none;
+        }
+
+        a {
+            color: lightblue;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Formulaire */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input,
+        textarea {
+            margin: 10px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        button {
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        /* Forum Posts */
+        .forum-post {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        body.dark .forum-post {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="#intro">Accueil</a></li>
+            <li><a href="#conseils">Conseils</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#calculator">Calculateur</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#ressources">Ressources</a></li>
+            <li><a href="#glossaire">Glossaire</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#histoire">Histoire</a></li>
+        </ul>
+        <button id="darkModeToggle">Mode Sombre</button>
+    </nav>
+
+    <header>
+        <h1>CedricTradeX</h1>
+        <p>Vos conseils pour maîtriser le trading et réussir durablement.</p>
+    </header>
+
+    <main>
+        <section id="intro">
+            <h2>Bienvenue sur CedricTradeX</h2>
+            <p>Le trading n'est pas un jeu de hasard. Avec discipline et stratégie, vous pouvez vous en sortir.
+                Découvrez nos conseils essentiels.</p>
+        </section>
+
+        <section id="conseils">
+            <h2>Conseils Clés pour Réussir en Trading</h2>
+            <div class="conseil visible" data-id="1">
+                <img src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Livre ouvert sur analyse technique" loading="lazy">
+                <div>
+                    <h3>1. Éduquez-vous Continuellement</h3>
+                    <p>Apprenez les bases : analyse technique, fondamentale et gestion des risques. Lisez des livres
+                        comme "Trading for a Living" de Alexander Elder.</p>
+                </div>
+            </div>
+            <div class="conseil visible" data-id="2">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Graphique de chandelier avec stop-loss">
+                <div>
+                    <h3>2. Gérez Votre Risque</h3>
+                    <p>Ne risquez jamais plus de 1-2% de votre capital par trade. Utilisez des stop-loss pour limiter
+                        les pertes.</p>
+                </div>
+            </div>
+            <div class="conseil visible" data-id="3">
+                <img src="https://images.pexels.com/photos/6802041/pexels-photo-6802041.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Portefeuille diversifié avec actions et crypto">
+                <div>
+                    <h3>3. Diversifiez Vos Investissements</h3>
+                    <p>Ne mettez pas tout sur un seul actif. Répartissez sur actions, crypto, forex, etc., pour réduire
+                        les risques.</p>
+                </div>
+            </div>
+            <div class="conseil visible" data-id="4">
+                <img src="https://images.unsplash.com/photo-1553729784-e91953dec042?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Journal de trading avec notes">
+                <div>
+                    <h3>4. Gardez Votre Sang-Froid</h3>
+                    <p>Évitez les décisions impulsives. Tenez un journal de trades pour analyser vos erreurs et succès.
+                    </p>
+                </div>
+            </div>
+            <div class="conseil visible" data-id="5">
+                <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Écran d'ordinateur avec compte démo">
+                <div>
+                    <h3>5. Commencez Petit</h3>
+                    <p>Utilisez un compte démo avant de trader avec de l'argent réel. Pratiquez sans risque.</p>
+                </div>
+            </div>
+            <!-- Conseils cachés -->
+            <div class="conseil hidden" data-id="6">
+                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Graphique de tendances haussières">
+                <div>
+                    <h3>6. Analysez les Tendances</h3>
+                    <p>Utilisez des indicateurs comme les moyennes mobiles pour identifier les tendances haussières ou
+                        baissières.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="7">
+                <img src="https://images.pexels.com/photos/6802042/pexels-photo-6802042.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Personne évitant les émotions en trading">
+                <div>
+                    <h3>7. Évitez les FOMO</h3>
+                    <p>La peur de manquer une opportunité (FOMO) conduit à des erreurs. Tradez selon un plan, pas sur
+                        des émotions.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="8">
+                <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Actualités économiques sur écran">
+                <div>
+                    <h3>8. Suivez l'Actualité Économique</h3>
+                    <p>Les nouvelles sur l'économie mondiale influencent les marchés. Restez informé via des sources
+                        fiables.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="9">
+                <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Robot de trading automatisé">
+                <div>
+                    <h3>9. Utilisez des Outils Automatisés</h3>
+                    <p>Des bots ou alertes peuvent aider, mais ne les laissez pas remplacer votre jugement.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="10">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Révision de stratégies de trading">
+                <div>
+                    <h3>10. Révisez Régulièrement</h3>
+                    <p>Revoyez vos stratégies mensuellement. Le trading évolue, adaptez-vous.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="11">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Backtesting de stratégies sur ordinateur">
+                <div>
+                    <h3>11. Backtestez Vos Stratégies</h3>
+                    <p>Testez vos stratégies sur des données historiques avant de les appliquer en réel. Cela réduit les
+                        risques d'erreurs.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="12">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Horloge symbolisant la patience">
+                <div>
+                    <h3>12. Soyez Patient</h3>
+                    <p>Le trading n'est pas une course. Attendez les bonnes opportunités plutôt que de forcer des
+                        trades.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="13">
+                <img src="https://images.pexels.com/photos/6802043/pexels-photo-6802043.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Balances représentant l'équilibre et le levier">
+                <div>
+                    <h3>13. Utilisez le Levier avec Prudence</h3>
+                    <p>Le levier peut amplifier vos gains, mais aussi vos pertes. Utilisez-le modérément et avec
+                        expérience.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="14">
+                <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                    alt="Journal de trading avec notes">
+                <div>
+                    <h3>14. Tenez un Journal Détaillé</h3>
+                    <p>Notez chaque trade : entrée, sortie, raison, émotion. Cela aide à améliorer vos décisions
+                        futures.</p>
+                </div>
+            </div>
+            <div class="conseil hidden" data-id="15">
+                <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Apprentissage continu avec livres et cours">
+                <div>
+                    <h3>15. Apprenez en Continu</h3>
+                    <p>Le marché évolue constamment. Suivez des formations, lisez des livres et restez à jour sur les
+                        tendances.</p>
+                </div>
+            </div>
+            <button id="voirPlus">Voir Plus de Conseils</button>
+        </section>
+
+        <section id="blog">
+            <h2>Blog : Articles sur le Trading</h2>
+            <div class="blog-article">
+                <h3>Les Erreurs Courantes des Débutants</h3>
+                <p>Évitez de trader sur émotions ou sans plan. Apprenez de vos pertes pour progresser.</p>
+                <div class="blog-content">
+                    <p>Détail : Beaucoup de débutants perdent parce qu'ils ne suivent pas de stratégie. Utilisez
+                        toujours un plan de trading et respectez-le.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+            <div class="blog-article">
+                <h3>Comment Analyser un Graphique Forex</h3>
+                <p>Regardez les chandeliers, les niveaux de support/résistance et les indicateurs RSI.</p>
+                <div class="blog-content">
+                    <p>Détail : Les chandeliers montrent l'ouverture, la fermeture, le haut et le bas. Combinez avec RSI
+                        pour éviter les surachats.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+            <div class="blog-article">
+                <h3>Stratégies de Trading Avancées</h3>
+                <p>Découvrez des stratégies comme le scalping, le day trading et le swing trading.</p>
+                <div class="blog-content">
+                    <p>Détail : Le scalping implique des trades courts pour de petits profits. Le day trading ferme
+                        toutes les positions à la fin de la journée. Le swing trading garde les positions plusieurs
+                        jours.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+            <div class="blog-article">
+                <h3>Psychologie du Trader</h3>
+                <p>La gestion des émotions est clé pour réussir en trading.</p>
+                <div class="blog-content">
+                    <p>Détail : Évitez la peur et la cupidité. Utilisez des techniques comme la méditation pour rester
+                        calme et discipliné.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+            <div class="blog-article">
+                <h3>Les Indicateurs Techniques Essentiels</h3>
+                <p>Découvrez les indicateurs comme RSI, MACD et les moyennes mobiles pour analyser les marchés.</p>
+                <div class="blog-content">
+                    <p>Détail : Le RSI mesure la vitesse des mouvements de prix. Le MACD montre les tendances. Les
+                        moyennes mobiles aident à identifier les supports et résistances.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+            <div class="blog-article">
+                <h3>Gestion du Capital en Trading</h3>
+                <p>Apprenez à gérer votre capital pour minimiser les pertes et maximiser les gains.</p>
+                <div class="blog-content">
+                    <p>Détail : Utilisez la règle des 1-2% par trade. Diversifiez et évitez de surinvestir dans un seul
+                        actif. Revoyez régulièrement votre portefeuille.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+            <div class="blog-article">
+                <h3>Trading Automatisé : Avantages et Risques</h3>
+                <p>Explorez les bots de trading et leur impact sur vos stratégies.</p>
+                <div class="blog-content">
+                    <p>Détail : Les bots peuvent exécuter des trades 24/7, mais nécessitent une programmation précise.
+                        Ils ne remplacent pas l'analyse humaine.</p>
+                </div>
+                <button class="read-more" onclick="toggleContent(this)">Lire Plus</button>
+            </div>
+        </section>
+
+        <section id="calculator">
+            <h2>Calculateur de Risque et Taille de Position</h2>
+            <h3>Risque par Trade</h3>
+            <label for="capital">Capital Total (€) :</label>
+            <input type="number" id="capital" placeholder="Ex: 10000">
+            <label for="riskPercent">Pourcentage de Risque (%) :</label>
+            <input type="number" id="riskPercent" placeholder="Ex: 1">
+            <button onclick="calculateRisk()">Calculer Risque</button>
+            <p id="result"></p>
+            <h3>Taille de Position</h3>
+            <label for="accountSize">Taille du Compte (€) :</label>
+            <input type="number" id="accountSize" placeholder="Ex: 10000">
+            <label for="riskAmount">Montant à Risquer (€) :</label>
+            <input type="number" id="riskAmount" placeholder="Ex: 100">
+            <label for="stopLoss">Stop Loss (pips) :</label>
+            <input type="number" id="stopLoss" placeholder="Ex: 50">
+            <label for="pipValue">Valeur du Pip (€) :</label>
+            <input type="number" id="pipValue" placeholder="Ex: 0.1">
+            <button onclick="calculatePositionSize()">Calculer Taille de Position</button>
+            <p id="positionResult"></p>
+        </section>
+
+        <section id="quiz">
+            <h2>Quiz Interactif : Testez Vos Connaissances</h2>
+            <div id="quizContainer">
+                <div class="question" data-q="1">
+                    <p class="timer"></p>
+                    <p>Quelle est la règle d'or pour la gestion des risques ?</p>
+                    <button class="option" data-correct="false">Risquer 10% par trade</button>
+                    <button class="option" data-correct="true">Risquer 1-2% par trade</button>
+                    <button class="option" data-correct="false">Tout miser sur un trade</button>
+                </div>
+                <div class="question hidden" data-q="2">
+                    <p class="timer"></p>
+                    <p>Que signifie FOMO en trading ?</p>
+                    <button class="option" data-correct="true">Fear Of Missing Out</button>
+                    <button class="option" data-correct="false">Fast Option Market</button>
+                    <button class="option" data-correct="false">Full Order Management</button>
+                </div>
+                <div class="question hidden" data-q="3">
+                    <p class="timer"></p>
+                    <p>Pourquoi diversifier ?</p>
+                    <button class="option" data-correct="false">Pour gagner plus rapidement</button>
+                    <button class="option" data-correct="true">Pour réduire les risques</button>
+                    <button class="option" data-correct="false">Pour suivre les tendances</button>
+                </div>
+                <div class="question hidden" data-q="4">
+                    <p class="timer"></p>
+                    <p>Quel indicateur technique est couramment utilisé pour les moyennes mobiles ?</p>
+                    <button class="option" data-correct="true">SMA (Simple Moving Average)</button>
+                    <button class="option" data-correct="false">RSI (Relative Strength Index)</button>
+                    <button class="option" data-correct="false">MACD</button>
+                </div>
+                <div class="question hidden" data-q="5">
+                    <p class="timer"></p>
+                    <p>Qu'est-ce qu'un stop-loss ?</p>
+                    <button class="option" data-correct="false">Un ordre pour acheter plus</button>
+                    <button class="option" data-correct="true">Un ordre pour limiter les pertes</button>
+                    <button class="option" data-correct="false">Un ordre pour vendre tout</button>
+                </div>
+                <div class="question hidden" data-q="6">
+                    <p class="timer"></p>
+                    <p>Que mesure le RSI ?</p>
+                    <button class="option" data-correct="true">La vitesse des mouvements de prix</button>
+                    <button class="option" data-correct="false">Le volume des transactions</button>
+                    <button class="option" data-correct="false">Les tendances à long terme</button>
+                </div>
+                <div class="question hidden" data-q="7">
+                    <p class="timer"></p>
+                    <p>Pourquoi backtester une stratégie ?</p>
+                    <button class="option" data-correct="false">Pour gagner rapidement</button>
+                    <button class="option" data-correct="true">Pour évaluer sa performance historique</button>
+                    <button class="option" data-correct="false">Pour suivre les autres traders</button>
+                </div>
+                <div class="question hidden" data-q="8">
+                    <p class="timer"></p>
+                    <p>Qu'est-ce que la diversification ?</p>
+                    <button class="option" data-correct="true">Répartir les investissements sur plusieurs
+                        actifs</button>
+                    <button class="option" data-correct="false">Tout miser sur un seul actif</button>
+                    <button class="option" data-correct="false">Acheter uniquement des actions</button>
+                </div>
+                <button id="nextQuestion" class="hidden">Question Suivante</button>
+            </div>
+            <p id="score">Score : 0/8</p>
+            <p id="feedback"></p>
+            <p class="level"></p>
+        </section>
+
+        <section id="testimonials">
+            <h2>Témoignages de Nos Utilisateurs</h2>
+            <div class="testimonial active">
+                <p>"CedricTradeX m'a aidé à comprendre les bases du trading. Grâce à leurs conseils, j'ai évité de
+                    grosses erreurs."</p>
+                <cite>-trader-expert</cite>
+            </div>
+            <div class="testimonial">v
+                <p>"Le calculateur de risque est génial ! Il m'aide à gérer mon capital efficacement."</p>
+                <cite>- Marie Curie</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Les articles du blog sont très instructifs. Je recommande vivement ce site."</p>
+                <cite>- Paul Martin</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Le quiz m'a permis de tester mes connaissances et d'apprendre de nouvelles choses. Excellent outil
+                    pédagogique."</p>
+                <cite>- Sophie Dubois</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Le glossaire est une ressource précieuse pour comprendre les termes techniques du trading."</p>
+                <cite>- Jean Lefebvre</cite>
+            </div>
+            <div class="testimonial-nav">
+                <button onclick="prevTestimonial()">Précédent</button>
+                <button onclick="nextTestimonial()">Suivant</button>
+            </div>
+        </section>
+
+        <section id="forum">
+            <h2>Forum de Discussion - Communauté des Traders</h2>
+            <p>Partagez vos expériences, posez vos questions et discutez avec d'autres traders dans notre communauté.
+            </p>
+            <p>Pour une discussion harmonieuse et en temps réel, rejoignez notre serveur Discord dédié aux traders :</p>
+            <a href="https://discord.gg/QaeW2Dar" target="_blank" class="community-link">Rejoignez notre
+                Communauté Discord</a>
+            <p>Ou explorez notre subreddit :</p>
+            <a href="https://www.reddit.com/r/CedricTradeX/" target="_blank" class="community-link">Visitez notre
+                Subreddit</a>
+            <form id="forumForm">
+                <input type="text" id="forumName" placeholder="Votre Nom" required>
+                <textarea id="forumMessage" placeholder="Votre Question ou Message" rows="4" required></textarea>
+                <button type="submit">Poster</button>
+            </form>
+            <div id="forumPosts">
+                <h3>Messages Récents</h3>
+                <div id="postsContainer"></div>
+            </div>
+        </section>
+
+        <section id="ressources">
+            <h2>Ressources Utiles</h2>
+            <ul>
+                <li><a href="https://www.amazon.fr/s?k=trading+livre" target="_blank">Livres sur le Trading</a></li>
+                <li><a href="https://www.coursera.org/courses?query=trading" target="_blank">Cours en Ligne</a></li>
+                <li><a href="https://www.tradingview.com/" target="_blank">Outils d'Analyse</a></li>
+                <li><a href="https://www.youtube.com/results?search_query=trading+education" target="_blank">Vidéos
+                        Educatives sur YouTube</a></li>
+                <li><a href="https://www.buzzsprout.com/search?q=trading" target="_blank">Podcasts sur le Trading</a>
+                </li>
+                <li><a href="https://www.reddit.com/r/Trading/" target="_blank">Communautés de Traders (Reddit,
+                        Discord)</a></li>
+                <li><a href="https://www.investopedia.com/webinars/" target="_blank">Webinaires Gratuits</a></li>
+                <li><a href="https://www.metatrader4.com/en/trading-platform/demo-account" target="_blank">Simulateurs
+                        de Trading</a></li>
+                <li><a href="https://www.bloomberg.com/" target="_blank">News Économiques (Bloomberg, Reuters)</a></li>
+            </ul>
+        </section>
+
+        <section id="glossaire">
+            <h2>Glossaire des Termes de Trading</h2>
+            <dl>
+                <dt>Analyse Technique</dt>
+                <dd>Étude des graphiques et indicateurs pour prévoir les mouvements de prix.</dd>
+                <dt>Analyse Fondamentale</dt>
+                <dd>Évaluation des actifs basée sur des données économiques et financières.</dd>
+                <dt>Stop-Loss</dt>
+                <dd>Ordre automatique pour vendre une position à un prix prédéfini pour limiter les pertes.</dd>
+                <dt>Take-Profit</dt>
+                <dd>Ordre pour clôturer une position profitable à un niveau cible.</dd>
+                <dt>Levier</dt>
+                <dd>Emprunt d'argent pour augmenter la taille de la position, amplifiant gains et pertes.</dd>
+                <dt>Volatilité</dt>
+                <dd>Degré de variation des prix d'un actif sur une période donnée.</dd>
+                <dt>Liquidité</dt>
+                <dd>Facilité à acheter ou vendre un actif sans affecter son prix.</dd>
+                <dt>Pip</dt>
+                <dd>Unité de mesure des changements de prix dans les paires de devises (0.0001).</dd>
+                <dt>Spread</dt>
+                <dd>Différence entre le prix d'achat et de vente d'un actif.</dd>
+                <dt>Marge</dt>
+                <dd>Montant minimum requis pour ouvrir une position levée.</dd>
+            </dl>
+        </section>
+
+        <section id="contact">
+            <h2>Contactez-Nous</h2>
+            <form id="contactForm" action="mailto:CEDRICGAME441@GMAIL.COM" method="post" enctype="text/plain">
+                <input type="text" name="name" placeholder="Votre Nom" required>
+                <input type="email" name="email" placeholder="Votre Email" required>
+                <textarea name="message" placeholder="Votre Message" rows="5" required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+        </section>
+
+        <section id="legal">
+            <h2>Mentions Légales</h2>
+            <p>Ce site est édité par CedricTradeX. Toutes les informations fournies sont à titre éducatif et ne
+                constituent pas un conseil financier. Le trading comporte des risques, et vous êtes seul responsable de
+                vos décisions.</p>
+            <h3>Conditions d'Utilisation</h3>
+            <p>En utilisant ce site, vous acceptez nos conditions. Le contenu est protégé par le droit d'auteur. Toute
+                reproduction sans autorisation est interdite.</p>
+        </section>
+
+        <section id="histoire">
+            <h2>🌟 L’histoire d’Adou</h2>
+            <h3>🚀 Le début du parcours</h3>
+            <p>Entrepreneur passionné par le digital, Adou est le fondateur de Cedric Business, Cedric Game et désormais
+                CedricTradeX. Son aventure a commencé avec une vision claire : créer des plateformes innovantes qui
+                répondent aux besoins des entreprises, des passionnés de jeux vidéo et des investisseurs.</p>
+
+            <h3>🎮 Cedric Game – Le divertissement instantané</h3>
+            <p>Avec Cedric Game, Adou a construit une boutique en ligne dédiée aux jeux téléchargeables. Son objectif :
+                offrir aux gamers une expérience simple, rapide et sécurisée, tout en créant une communauté dynamique
+                autour du plaisir du jeu.</p>
+
+            <h3>💼 Cedric Business – Les solutions pratiques</h3>
+            <p>Cedric Business est né pour accompagner les entreprises et particuliers en quête de services rapides et
+                efficaces. Adou y propose des solutions accessibles, centrées sur l’innovation et la proximité client,
+                afin de faciliter le quotidien et booster la productivité.</p>
+
+            <h3>📈 CedricTradeX – Les conseils pour les traders</h3>
+            <p>Dernier né de son univers, CedricTradeX est une plateforme dédiée aux conseils et stratégies pour les
+                traders. Elle s’adresse aux investisseurs débutants comme confirmés, en leur offrant :</p>
+            <ul>
+                <li>📊 Des analyses claires et pratiques pour comprendre les marchés.</li>
+                <li>💡 Des conseils personnalisés pour optimiser leurs décisions.</li>
+                <li>🌍 Une communauté d’échanges où l’apprentissage et le partage sont au cœur.</li>
+            </ul>
+            <p>Avec CedricTradeX, Adou ouvre une nouvelle porte : celle de la finance digitale, en mettant son expertise
+                au service de ceux qui veulent réussir dans le trading.</p>
+
+            <h3>💡 Sa vision et ses ambitions</h3>
+            <p>Adou ne se limite pas à créer des sites : il bâtit un écosystème digital complet.</p>
+            <ul>
+                <li><strong>Court terme :</strong> renforcer la visibilité de ses trois marques avec des campagnes de
+                    branding percutantes.</li>
+                <li><strong>Moyen terme :</strong> développer une audience internationale et diversifier ses services.
+                </li>
+                <li><strong>Long terme :</strong> faire de Cedric Business, Cedric Game et CedricTradeX des références
+                    incontournables en Afrique et au-delà, en combinant innovation, rapidité et impact social.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 CedricTradeX. Tous droits réservés.</p>
+            <p>Email: CEDRICGAME441@GMAIL.COM | Téléphone: 05-06-35-67-52</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="LinkedIn">💼</a>
+            </div>
+        </footer>
+
+        <script>
+            // Smooth Scrolling for Navigation
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Dark Mode Toggle
+            document.getElementById('darkModeToggle').addEventListener('click', function () {
+                document.body.classList.toggle('dark');
+                this.textContent = document.body.classList.contains('dark') ? 'Mode Clair' : 'Mode Sombre';
+            });
+
+            // Conseils Animation with Stagger
+            document.addEventListener('DOMContentLoaded', function () {
+                const conseils = document.querySelectorAll('.conseil.visible');
+                conseils.forEach((conseil, index) => {
+                    setTimeout(() => {
+                        conseil.style.opacity = '1';
+                        conseil.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            });
+
+            // Voir Plus Conseils
+            document.getElementById('voirPlus').addEventListener('click', function () {
+                const hiddenConseils = document.querySelectorAll('.conseil.hidden');
+                hiddenConseils.forEach((conseil, index) => {
+                    setTimeout(() => {
+                        conseil.classList.remove('hidden');
+                        conseil.classList.add('visible');
+                        conseil.style.opacity = '1';
+                        conseil.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+                this.style.display = 'none';
+            });
+
+            // Blog Toggle
+            function toggleContent(button) {
+                const content = button.previousElementSibling;
+                content.classList.toggle('show');
+                button.textContent = content.classList.contains('show') ? 'Lire Moins' : 'Lire Plus';
+            }
+
+            // Calculateur de Risque
+            function calculateRisk() {
+                const capital = parseFloat(document.getElementById('capital').value);
+                const riskPercent = parseFloat(document.getElementById('riskPercent').value);
+                if (capital && riskPercent) {
+                    const riskAmount = (capital * riskPercent) / 100;
+                    document.getElementById('result').textContent = `Montant à risquer : ${riskAmount.toFixed(2)} €`;
+                } else {
+                    document.getElementById('result').textContent = 'Veuillez entrer des valeurs valides.';
+                }
+            }
+
+            // Calculateur de Taille de Position
+            function calculatePositionSize() {
+                const accountSize = parseFloat(document.getElementById('accountSize').value);
+                const riskAmount = parseFloat(document.getElementById('riskAmount').value);
+                const stopLoss = parseFloat(document.getElementById('stopLoss').value);
+                const pipValue = parseFloat(document.getElementById('pipValue').value);
+                if (accountSize && riskAmount && stopLoss && pipValue) {
+                    const positionSize = (riskAmount / (stopLoss * pipValue));
+                    document.getElementById('positionResult').textContent = `Taille de Position : ${positionSize.toFixed(2)} lots`;
+                } else {
+                    document.getElementById('positionResult').textContent = 'Veuillez entrer des valeurs valides.';
+                }
+            }
+
+            // Quiz Logic
+            let currentQuestion = 0;
+            let score = 0;
+            const questions = document.querySelectorAll('.question');
+            const nextButton = document.getElementById('nextQuestion');
+            const scoreDisplay = document.getElementById('score');
+            const feedback = document.getElementById('feedback');
+
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function () {
+                    const isCorrect = this.getAttribute('data-correct') === 'true';
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        score++;
+                    } else {
+                        this.classList.add('incorrect');
+                    }
+                    // Disable all options in current question
+                    this.parentElement.querySelectorAll('.option').forEach(opt => opt.disabled = true);
+                    nextButton.classList.remove('hidden');
+                });
+            });
+
+            nextButton.addEventListener('click', function () {
+                questions[currentQuestion].classList.add('hidden');
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    questions[currentQuestion].classList.remove('hidden');
+                    nextButton.classList.add('hidden');
+                } else {
+                    scoreDisplay.textContent = `Score : ${score}/${questions.length}`;
+                    feedback.textContent = score === questions.length ? 'Excellent !' : 'Bien joué, continuez à apprendre !';
+                    nextButton.style.display = 'none';
+                }
+            });
+
+            // Forum Form Submission
+            document.getElementById('forumForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('forumName').value;
+                const message = document.getElementById('forumMessage').value;
+                if (name && message) {
+                    const postDiv = document.createElement('div');
+                    postDiv.className = 'forum-post';
+                    postDiv.innerHTML = `<strong>${name}:</strong> ${message}`;
+                    document.getElementById('postsContainer').appendChild(postDiv);
+                    document.getElementById('forumName').value = '';
+                    document.getElementById('forumMessage').value = '';
+                }
+            });
+
+            // Testimonials Navigation
+            let currentTestimonial = 0;
+            const testimonials = document.querySelectorAll('.testimonial');
+
+            function showTestimonial(index) {
+                testimonials.forEach((testimonial, i) => {
+                    testimonial.classList.toggle('active', i === index);
+                });
+            }
+
+            function nextTestimonial() {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }
+
+            function prevTestimonial() {
+                currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }
+        </script>
+    </main>
+</body>
+
+</html>
